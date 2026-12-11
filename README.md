@@ -13,7 +13,7 @@
 | 真实商品图 F1 | 80.0%（精确 75.0% / 召回 85.7%） | 55 张人工标注，7 违规 / 48 正常 |
 | 仅规则层的真实召回 | 0% | 同上，说明语义判定才是主力 |
 | 改写零残留率 | 100%（10/10） | 合成违规样本，改写后回扫词表 |
-| 单元测试 | 76 条，断网可跑 | 全部 mock 模型与 OCR |
+| 单元测试 | 断网可跑 | 全部 mock 模型与 OCR |
 
 ## 1. 链路
 
@@ -50,7 +50,7 @@ streamlit run app.py                    # 网页界面
 uvicorn src.api:app --port 8000         # HTTP 接口，文档见 http://127.0.0.1:8000/docs
 
 pip install -r requirements-dev.txt
-pytest                                  # 76 条单元测试，断网可跑，不调 API
+pytest                                  # 单元测试，断网可跑，不调 API
 ```
 
 > 必须用 `streamlit run` 启动。直接 `python app.py` 会被启动守卫拦下并给出提示——
@@ -86,7 +86,7 @@ curl -X POST http://127.0.0.1:8000/review -F "file=@data/samples/ad_02.png"
 ## 5. 测试
 
 ```bash
-pytest          # 76 passed
+pytest          # 单元测试全部通过（断网可跑）
 ```
 
 | 文件 | 用例 | 覆盖内容 |
@@ -230,7 +230,7 @@ ai-content-guard/
 │   ├── samples/          合成样例图
 │   ├── real/             55 张真实图 + 人工标注
 │   └── eval/             误报 / 噪声用例
-├── tests/                76 条单测（断网可跑）
+├── tests/                单元测试（断网可跑）
 ├── reports/              评测报告输出
 ├── docs/                 补充文档
 └── assets/               README 截图
